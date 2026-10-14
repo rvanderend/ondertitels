@@ -52,10 +52,21 @@ Werk vanuit de projectmap (de map met `tools/` en `.claude/`). Per film is de we
    noemt het blok. Laat dan alleen dat blok opnieuw vertalen (nieuwe agent, zelfde
    prompt) en draai merge opnieuw. Na twee mislukte pogingen: film als mislukt melden.
 
+   Staat er een `credit.txt` in de projectmap, dan zet merge die tekst er
+   automatisch in als extra ondertitel aan het begin (nummer 1) en aan het eind.
+
 5. **Steekproef** — lees 10 willekeurige ondertitels uit het resultaat naast het
-   origineel. Duidelijk Engels laten staan of onzin → dat blok opnieuw.
+   origineel (vergelijk op tijdcode: door de creditregel kunnen de nummers één
+   opschuiven). Duidelijk Engels laten staan of onzin → dat blok opnieuw.
 
 6. **Opruimen** — verwijder `werk/<naam>/` na een geslaagde film.
+
+7. **Status bijwerken** — werk `vertaald.md` in de root van de video-map bij
+   (standaard `/media/video/vertaald.md`): zet de film onder "Vertaald" (met
+   aantal ondertitels en datum), of onder "Overgeslagen" / "Onderbroken" met de
+   reden, haal hem weg uit "Nog te doen" en pas "Laatst bijgewerkt" aan. Doe dit
+   direct na elke film, niet pas aan het eind, zodat de status klopt als een
+   sessie halverwege stopt.
 
 ## In de MKV zetten (alleen op verzoek)
 

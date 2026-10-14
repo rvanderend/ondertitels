@@ -45,3 +45,18 @@ Per film gebeurt dit:
 
 Alleen tekstondertitels (SRT/ASS) worden ondersteund. Beeldondertitels
 (PGS/VobSub) worden gemeld en overgeslagen.
+
+## Creditregel (optioneel)
+
+Zet een regel tekst in `credit.txt` in de projectmap (staat in `.gitignore`),
+bijvoorbeeld `<i>Vertaald door ...</i>`. `merge` voegt die dan als extra
+ondertitel toe, 4 seconden aan het begin en 4 seconden na de laatste
+ondertitel. Aan het begin staat hij in de stilte vóór de eerste ondertitel; is
+daar geen ruimte, dan bovenin beeld (`{\an8}`) zodat hij de dialoog niet
+bedekt. Voor bestaande bestanden:
+
+```bash
+node tools/srt.js credit "<film>.nl.srt"
+```
+
+Dit is veilig om vaker te draaien: staat de tekst er al in, dan gebeurt er niets.
