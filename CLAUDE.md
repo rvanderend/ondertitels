@@ -5,7 +5,8 @@ vertalen. Werkwijze staat in de skill `/vertaal` (`.claude/skills/vertaal/SKILL.
 
 - Video's staan standaard in `/media/video` (aan te passen in
   `.claude/settings.json`, zie README).
-- `tools/extract.sh` haalt het Engelse tekstspoor eruit (ffprobe/ffmpeg).
+- `tools/extract.sh` haalt het Engelse tekstspoor eruit (ffprobe/ffmpeg), of
+  gebruikt een losse `<naam>.en.srt` naast de video als er geen spoor in zit.
 - `tools/srt.js` deelt een SRT op in blokken en voegt de vertaling weer samen,
   met controle dat elke ondertitel vertaald is en de tijdcodes gelijk blijven.
 - Tussenbestanden in `werk/` (staat niet in de video-map).

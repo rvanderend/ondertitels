@@ -3,6 +3,9 @@
 #
 #   tools/extract.sh <film.mkv> <doel.srt>
 #
+# Zit er geen Engels spoor in, dan wordt een losse <naam>.en.srt (of .eng.srt)
+# naast de video gebruikt.
+#
 # Exitcodes: 0 = gelukt, 2 = heeft al Nederlands (spoor of .nl.srt), 3 = geen
 # bruikbaar Engels tekstspoor (bijv. alleen PGS-beeldondertitels).
 set -euo pipefail
@@ -33,6 +36,15 @@ if [[ -z "$pick" ]]; then
 fi
 
 if [[ -z "$pick" ]]; then
+  # Geen Engels spoor in het bestand: gebruik dan een losse Engelse SRT ernaast
+  # (bijv. gedownload en door Bazarr gesynchroniseerd).
+  for los in "${mkv%.*}.en.srt" "${mkv%.*}.eng.srt"; do
+    if [[ -f "$los" ]]; then
+      tr -d '\r' < "$los" > "$out"
+      echo "Geen Engels spoor in de MKV; losse $los gebruikt voor $out"
+      exit 0
+    fi
+  done
   echo "Geen Engels tekstspoor gevonden. Sporen (index,codec,forced,taal):" >&2
   echo "$tracks" >&2
   exit 3
