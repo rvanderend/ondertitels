@@ -5,9 +5,30 @@ description: Vertaal de Engelse tekstondertitels van een MKV-bestand (of alle MK
 
 # Ondertitels vertalen (EN → NL)
 
-Argument: een pad naar een `.mkv`, of een map. Bij een map: zoek met
+Argument: een pad naar een `.mkv`, een map, of `wachtrij`. Bij een map: zoek met
 `find <map> -type f -name '*.mkv' | sort` en verwerk de bestanden **één voor één**
 met de stappen hieronder. Houd een lijstje bij van gelukt / overgeslagen / mislukt.
+
+**`wachtrij`**: Sonarr en Radarr zetten bestanden zonder Nederlandse
+ondertitels in `/media/video/.vertaal-wachtrij.txt`, één per regel als
+`datum<TAB>pad` (pad relatief aan `/media/video`; script `vertaal-wachtrij.sh`
+in de Docker-stack). Bazarr krijgt 3 dagen om alsnog een `.nl.srt` te vinden,
+dus verwerk alleen regels met een datum van 3 of meer dagen geleden, tenzij de
+gebruiker `wachtrij alles` zegt. Verwerk ze één voor één in volgorde.
+
+Haal een regel pas weg als het bestand gelukt of overgeslagen is, of niet
+meer bestaat (geüpgraded of verwijderd); laat mislukte regels staan. Een
+`.nl.srt` die Bazarr intussen heeft gevonden, geeft vanzelf exitcode 2
+(overslaan). Weghalen zonder de rest van het bestand te raken (het staat op
+NFS; `sed -i` kan daar geen rechten zetten):
+
+```bash
+f=/media/video/.vertaal-wachtrij.txt
+awk -F'\t' -v p="<pad>" '$2 != p' "$f" > werk/wachtrij.tmp && cat werk/wachtrij.tmp > "$f" && rm werk/wachtrij.tmp
+```
+
+Meld aan het eind hoeveel regels er nog in staan, en hoeveel daarvan nog
+jonger zijn dan 3 dagen.
 
 Werk vanuit de projectmap (de map met `tools/` en `.claude/`). Per film is de werkmap
 `werk/<bestandsnaam zonder .mkv>/`.
