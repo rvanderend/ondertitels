@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Voert "Alles vertalen" uit vanaf de wachtrijpagina (app ondertitels, subs.vanderend.eu).
+"""Voert "Start vertalen" uit vanaf de wachtrijpagina (app ondertitels, subs.vanderend.eu).
 
 Draait in de claude-code-container en wordt gestart vanuit compose. Kijkt elke
 30 s via `docker exec ondertitels python /app/app.py opdracht` of er een

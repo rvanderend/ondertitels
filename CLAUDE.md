@@ -10,7 +10,7 @@ vertalen. Werkwijze staat in de skill `/vertaal` (`.claude/skills/vertaal/SKILL.
 - `tools/srt.js` deelt een SRT op in blokken en voegt de vertaling weer samen,
   met controle dat elke ondertitel vertaald is en de tijdcodes gelijk blijven.
 - Tussenbestanden in `werk/` (staat niet in de video-map).
-- `tools/runner.py` voert "Alles vertalen" uit vanaf de wachtrijpagina (app
+- `tools/runner.py` voert "Start vertalen" uit vanaf de wachtrijpagina (app
   `ondertitels` in de Docker-stack, subs.vanderend.eu): per aflevering een
   headless `claude -p "/vertaal <pad>"` op Sonnet, met stopvoorwaarde aantal,
   tijdstip of limiet. Log: `werk/runner.log`. Starten met de hand:
