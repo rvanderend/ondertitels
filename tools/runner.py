@@ -39,8 +39,12 @@ MAX_FOUTEN_OP_RIJ = 3
 OPDRACHT_TEKST = """/vertaal {pad}
 
 Dit draait onbewaakt via tools/runner.py: stel geen vragen en wacht niet op bevestiging.
+- Stap 1 en 2 heeft de runner al gedaan: werk/{naam}/ bevat en.srt en de blokken. Begin bij stap 3.
 - Bevat werk/{naam}/ al vertaalde blokken (blok_NNN.nl.txt) van een eerdere poging, vertaal dan
   alleen de blokken die nog ontbreken.
+- Elk Bash-commando apart, met de paden letterlijk tussen dubbele aanhalingstekens. Geen
+  variabelen, cd, ;, &&, | of $?: zulke commando's worden hier zonder vraag geweigerd. Bestanden
+  lezen (ook voor de steekproef) gaat met Read, niet met cat, awk of sed.
 - Ruim werk/{naam}/ niet op; dat doet de runner.
 - Eindig met één regel: RESULTAAT: gelukt | overgeslagen | mislukt - <korte reden>"""
 
@@ -111,8 +115,31 @@ def limiet(tekst):
     return soort, hervat or datetime.now() + timedelta(minutes=30)
 
 
+def voorbereiden(pad):
+    """Stap 1 en 2 van /vertaal (spoor eruit, opdelen) zonder shell, zodat tekens als & in de
+    bestandsnaam de headless sessie niet in de weg zitten. Geeft None of (uitkomst, tekst)."""
+    map_ = werkmap(pad)
+    if os.path.isdir(map_) and any(re.fullmatch(r"blok_\d+\.txt", f) for f in os.listdir(map_)):
+        return None  # eerdere poging, blokken staan er al
+    en = os.path.join(map_, "en.srt")
+    if not os.path.exists(en):
+        r = subprocess.run(["tools/extract.sh", os.path.join(MEDIA, pad), en], cwd=PROJECT,
+                           capture_output=True, text=True)
+        if r.returncode in (2, 3):
+            return "overgeslagen", r.stderr.strip()
+        if r.returncode != 0:
+            return "mislukt", f"extract.sh: {(r.stderr or r.stdout).strip()[-200:]}"
+    r = subprocess.run(["node", "tools/srt.js", "split", en, map_], cwd=PROJECT,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return "mislukt", f"srt.js split: {(r.stderr or r.stdout).strip()[-200:]}"
+    return None
+
+
 def vertaal(id_, pad, opd_id):
     """Eén aflevering. Geeft (uitkomst, tekst) met uitkomst gelukt/overgeslagen/mislukt/limiet."""
+    if fout := voorbereiden(pad):
+        return fout
     naam = os.path.splitext(os.path.basename(pad))[0]
     prompt = OPDRACHT_TEKST.format(pad=os.path.join(MEDIA, pad), naam=naam)
     proc = subprocess.Popen([*CLAUDE, "-p", prompt], cwd=PROJECT, stdout=subprocess.PIPE,

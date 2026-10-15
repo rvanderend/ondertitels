@@ -12,6 +12,7 @@ set -euo pipefail
 
 mkv="$1"
 out="$2"
+mkdir -p "$(dirname "$out")"
 
 if [[ -e "${mkv%.*}.nl.srt" ]]; then
   echo "Overgeslagen: ${mkv%.*}.nl.srt bestaat al" >&2

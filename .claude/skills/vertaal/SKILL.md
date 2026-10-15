@@ -35,13 +35,18 @@ Meld aan het eind hoeveel er nog klaarstaan.
 Werk vanuit de projectmap (de map met `tools/` en `.claude/`). Per film is de werkmap
 `werk/<bestandsnaam zonder .mkv>/`.
 
+Draai elk commando apart, met de paden letterlijk tussen dubbele aanhalingstekens
+(bestandsnamen bevatten vaak `&`). Gebruik geen variabelen, `cd`, `;`, `&&`, `|` of
+`$?`: zulke commando's vragen om goedkeuring en worden in een onbewaakte sessie
+geweigerd.
+
 ## Stappen per film
 
 1. **Spoor eruit halen**
    ```bash
    tools/extract.sh "<film.mkv>" "werk/<naam>/en.srt"
    ```
-   (maak de werkmap eerst aan). Exitcode 2 = heeft al Nederlands → overslaan.
+   (het script maakt de werkmap zelf aan). Exitcode 2 = heeft al Nederlands → overslaan.
    Exitcode 3 = geen Engels tekstspoor → overslaan en de spoorlijst melden.
 
 2. **Opdelen in blokken**
