@@ -70,6 +70,8 @@ def zet(**velden):
 
 def volgende(overslaan):
     for regel in app("volgende").splitlines():
+        if "\t" not in regel:
+            continue  # geen wachtrijregel (bijv. een logmelding van de app)
         id_, pad, *naam = regel.split("\t")
         if int(id_) not in overslaan:
             return int(id_), pad, (naam[0] if naam else pad)
