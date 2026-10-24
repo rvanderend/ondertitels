@@ -20,17 +20,17 @@ git clone https://github.com/rvanderend/ondertitels.git
 cd ondertitels
 ```
 
-Staan je video's niet in `/media/video`? Pas dan in `.claude/settings.json`
+Staan je video's niet in `/endflix/video`? Pas dan in `.claude/settings.json`
 de map aan in `additionalDirectories` en in de regel
-`Edit(//media/video/**/*.nl.srt)` (dubbele `/` = absoluut pad).
+`Edit(//endflix/video/**/*.nl.srt)` (dubbele `/` = absoluut pad).
 
 ## Gebruik
 
 Start Claude Code in de projectmap en geef een bestand of map op:
 
 ```
-/vertaal /media/video/Films/Voorbeeld (2024)/Voorbeeld (2024).mkv
-/vertaal /media/video/Series/Voorbeeld/Seizoen 01
+/vertaal /endflix/video/films/Voorbeeld (2024)/Voorbeeld (2024).mkv
+/vertaal /endflix/video/series/Voorbeeld/Seizoen 01
 ```
 
 Per film gebeurt dit:

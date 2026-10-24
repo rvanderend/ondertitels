@@ -20,7 +20,7 @@ docker exec ondertitels python /app/app.py volgende --alles  # ook wat nog op Ba
 ```
 
 Elke regel is `id<TAB>pad<TAB>naam`, in de volgorde van de pagina; het pad is
-relatief aan `/media/video`. Gebruik `--alles` alleen als de gebruiker
+relatief aan `/endflix/video`. Gebruik `--alles` alleen als de gebruiker
 `wachtrij alles` zegt. Verwerk de bestanden één voor één, en meld het resultaat
 direct na elk bestand terug:
 
@@ -90,7 +90,7 @@ geweigerd.
 6. **Opruimen** — verwijder `werk/<naam>/` na een geslaagde film.
 
 7. **Status bijwerken** — werk `vertaald.md` in de root van de video-map bij
-   (standaard `/media/video/vertaald.md`): zet de film onder "Vertaald" (met
+   (standaard `/endflix/video/vertaald.md`): zet de film onder "Vertaald" (met
    aantal ondertitels en datum), of onder "Overgeslagen" / "Onderbroken" met de
    reden, haal hem weg uit "Nog te doen" en pas "Laatst bijgewerkt" aan. Doe dit
    direct na elke film, niet pas aan het eind, zodat de status klopt als een

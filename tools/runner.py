@@ -28,12 +28,12 @@ from datetime import datetime, timedelta
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WERK = os.path.join(PROJECT, "werk")
-MEDIA = "/media/video"
+MEDIA = "/endflix/video"
 APP = ["docker", "exec", "ondertitels", "python", "/app/app.py"]
 MODEL = "sonnet"  # sturing; de skill vertaalt zelf ook met Sonnet-subagents
 CLAUDE = ["claude", "--model", MODEL, "--permission-mode", "acceptEdits", "--output-format", "json",
           "--allowedTools", "Bash(tools/extract.sh:*)", "Bash(node tools/srt.js:*)", "Bash(ffprobe:*)",
-          "Bash(ffmpeg:*)", "Bash(mkdir:*)", "Bash(find /media/video:*)", "Bash(ls:*)",
+          "Bash(ffmpeg:*)", "Bash(mkdir:*)", "Bash(find /endflix/video:*)", "Bash(ls:*)",
           "Agent", "Read", "Write", "Edit", "Glob", "Grep"]
 MAX_FOUTEN_OP_RIJ = 3
 OPDRACHT_TEKST = """/vertaal {pad}

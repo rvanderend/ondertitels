@@ -1,15 +1,15 @@
 {
   "permissions": {
-    "additionalDirectories": ["/media/video"],
+    "additionalDirectories": ["/endflix/video"],
     "allow": [
       "Bash(ffprobe:*)",
       "Bash(ffmpeg:*)",
       "Bash(mkvmerge -i:*)",
       "Bash(tools/extract.sh:*)",
       "Bash(node tools/srt.js:*)",
-      "Bash(find /media/video:*)",
+      "Bash(find /endflix/video:*)",
       "Edit(werk/**)",
-      "Edit(//media/video/**/*.nl.srt)"
+      "Edit(//endflix/video/**/*.nl.srt)"
     ]
   }
 }

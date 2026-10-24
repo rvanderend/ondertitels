@@ -3,7 +3,7 @@
 Project om Engelse tekstondertitels uit MKV-bestanden naar het Nederlands te
 vertalen. Werkwijze staat in de skill `/vertaal` (`.claude/skills/vertaal/SKILL.md`).
 
-- Video's staan standaard in `/media/video` (aan te passen in
+- Video's staan standaard in `/endflix/video` (aan te passen in
   `.claude/settings.json`, zie README).
 - `tools/extract.sh` haalt het Engelse tekstspoor eruit (ffprobe/ffmpeg), of
   gebruikt een losse `<naam>.en.srt` naast de video als er geen spoor in zit.
