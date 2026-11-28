@@ -4,7 +4,8 @@
 #   tools/extract.sh <film.mkv> <doel.srt>
 #
 # Zit er geen Engels spoor in, dan wordt een losse <naam>.en.srt (of .eng.srt)
-# naast de video gebruikt.
+# naast de video gebruikt, en anders een tekstspoor zonder taallabel (in de
+# praktijk Engels, bijv. The Vampire Diaries S05).
 #
 # Exitcodes: 0 = gelukt, 2 = heeft al Nederlands (spoor of .nl.srt), 3 = geen
 # bruikbaar Engels tekstspoor (bijv. alleen PGS-beeldondertitels).
@@ -46,6 +47,13 @@ if [[ -z "$pick" ]]; then
       exit 0
     fi
   done
+  # Tekstspoor zonder taal (dan ontbreekt het laatste veld, of het is 'und'), niet forced
+  pick=$(awk -F, -v c="^($text_codecs)\$" '$2 ~ c && $3 == 0 && (NF == 3 || $4 == "und") {print $1; exit}' <<<"$tracks")
+  if [[ -n "$pick" ]]; then
+    ffmpeg -v error -y -i "$mkv" -map "0:$pick" -c:s srt "$out"
+    echo "Geen Engels gelabeld spoor; spoor $pick zonder taal geëxporteerd naar $out"
+    exit 0
+  fi
   echo "Geen Engels tekstspoor gevonden. Sporen (index,codec,forced,taal):" >&2
   echo "$tracks" >&2
   exit 3
